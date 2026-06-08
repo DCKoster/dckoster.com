@@ -5,7 +5,7 @@ export const siteContent: SiteContent = {
   hero: {
     name: "Dani\u00ebl Koster",
     intro:
-      "I build practical digital tools and experiments that blend curiosity, craftsmanship, and everyday usefulness.",
+      "I build practical digital tools for what piques my interests.",
     interests: [
       { label: "Music", emoji: "\ud83c\udfb5" },
       { label: "Gaming", emoji: "\ud83c\udfae" },
@@ -18,7 +18,7 @@ export const siteContent: SiteContent = {
     {
       slug: "score-sheet",
       name: "Score Sheet App",
-      description: "Simple scoring workflows for games and shared activities.",
+      description: "Simple scoring workflows for several kinds of boardgames.",
       status: "Live",
       category: "Productivity",
       href: "https://scoresheet.dckoster.com",
@@ -26,18 +26,18 @@ export const siteContent: SiteContent = {
     },
     {
       slug: "filmster",
-      name: "Filmster board game app",
-      description: "A companion experience for tracking rounds, stats, and game moments.",
-      status: "Beta",
+      name: "Filmster card game app",
+      description: "A simple camera webapp for the self-made cardgame Filmster.",
+      status: "Live",
       category: "Gaming",
       href: "https://filmster.dckoster.com",
-      actionLabel: "Try Beta",
+      actionLabel: "Open App",
     },
     {
       slug: "ratingplaza",
-      name: "Restaurant & Activity Ratings",
+      name: "RatingPlaza",
       description: "Rate places and activities with lightweight personal insights.",
-      status: "Live",
+      status: "Coming Soon",
       category: "Lifestyle",
       href: "https://ratings.dckoster.com",
       actionLabel: "Explore",
@@ -45,7 +45,7 @@ export const siteContent: SiteContent = {
     {
       slug: "stock-tracker",
       name: "Stock Tracker",
-      description: "A focused way to monitor stocks and follow trend snapshots.",
+      description: "Monitoring DeGiro stock portfolio, because they don't show you anything.",
       status: "Coming Soon",
       category: "Finance",
       href: "https://stocks.dckoster.com",

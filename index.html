@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ====== EDIT ME: page title shown in the browser tab ====== -->
+  <title>Your Name — Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f1ea;          /* warm cream background */
+      --ink: #20201d;         /* near-black text */
+      --muted: #6b675e;       /* soft grey-brown for secondary text */
+      --accent: #c4633f;      /* warm rust accent */
+      --card: #fbfaf6;        /* card surface */
+      --line: #e2ddd1;        /* hairline borders */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hanken Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6vh 24px;
+      /* subtle grain/texture via layered radial gradients */
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(196,99,63,0.05), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(32,32,29,0.04), transparent 45%);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+    }
+
+    /* --- header --- */
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: rise 0.7s ease 0.08s forwards;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 48px;
+      line-height: 1.5;
+      opacity: 0;
+      animation: rise 0.7s ease 0.16s forwards;
+    }
+
+    .tagline em {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* --- link cards --- */
+    .links {
+      display: grid;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+    .card:nth-child(1) { animation-delay: 0.26s; }
+    .card:nth-child(2) { animation-delay: 0.34s; }
+    .card:nth-child(3) { animation-delay: 0.42s; }
+    .card:nth-child(4) { animation-delay: 0.50s; }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(32,32,29,0.08);
+      border-color: var(--accent);
+    }
+
+    .card-text h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 3px;
+    }
+
+    .card-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .arrow {
+      font-size: 1.4rem;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .card:hover .arrow { transform: translateX(4px); }
+
+    /* --- footer --- */
+    footer {
+      margin-top: 56px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      opacity: 0;
+      animation: rise 0.7s ease 0.6s forwards;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- ====== EDIT ME: small label above your name ====== -->
+    <p class="eyebrow">Welcome</p>
+
+    <!-- ====== EDIT ME: your name or site title ====== -->
+    <h1>Your Name</h1>
+
+    <!-- ====== EDIT ME: one-line intro. Wrap a word in <em></em> for an italic accent ====== -->
+    <p class="tagline">A small home for my projects and experiments on the <em>web</em>.</p>
+
+    <!-- ======================================================
+         EDIT ME: each <a> is one link card to a subdomain.
+         - change href to your subdomain URL
+         - change the <h2> title and <p> description
+         - copy/paste a whole <a>...</a> block to add more
+         ====================================================== -->
+    <nav class="links">
+
+      <a class="card" href="https://subdomain.sitename.com">
+        <span class="card-text">
+          <h2>Project One</h2>
+          <p>Short description of what lives here.</p>
+        </span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="card" href="https://another.sitename.com">
+        <span class="card-text">
+          <h2>Project Two</h2>
+          <p>Short description of what lives here.</p>
+        </span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="card" href="https://third.sitename.com">
+        <span class="card-text">
+          <h2>Project Three</h2>
+          <p>Short description of what lives here.</p>
+        </span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+    </nav>
+
+    <!-- ====== EDIT ME: footer line ====== -->
+    <footer>&copy; 2026 Your Name</footer>
+
+  </main>
+</body>
+</html>
