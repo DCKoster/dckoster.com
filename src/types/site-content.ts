@@ -1,5 +1,7 @@
 export type ProjectStatus = "Live" | "Beta" | "Coming Soon";
 
+export type ProjectSection = "mountain" | "music" | "jungle" | "underwater";
+
 export type Project = {
   slug: string;
   name: string;
@@ -8,6 +10,7 @@ export type Project = {
   category?: string;
   href: string;
   actionLabel: string;
+  section?: ProjectSection;
 };
 
 export type Interest = {

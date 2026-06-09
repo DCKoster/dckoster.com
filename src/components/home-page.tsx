@@ -7,7 +7,7 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 export function HomePage() {
   return (
     <main className="relative isolate">
-      {/* Ambient background layers provide atmosphere while keeping focus on content. */}
+      {/* Ambient background layers */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="aurora-layer" aria-hidden />
         <div className="topography-layer" aria-hidden />

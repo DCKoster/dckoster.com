@@ -23,6 +23,7 @@ export const siteContent: SiteContent = {
       category: "Productivity",
       href: "https://scoresheet.dckoster.com",
       actionLabel: "Open App",
+      section: "mountain",
     },
     {
       slug: "filmster",
@@ -32,6 +33,7 @@ export const siteContent: SiteContent = {
       category: "Gaming",
       href: "https://filmster.dckoster.com",
       actionLabel: "Open App",
+      section: "music",
     },
     {
       slug: "ratingplaza",
@@ -41,6 +43,7 @@ export const siteContent: SiteContent = {
       category: "Lifestyle",
       href: "https://ratings.dckoster.com",
       actionLabel: "Explore",
+      section: "jungle",
     },
     {
       slug: "stock-tracker",
@@ -50,6 +53,7 @@ export const siteContent: SiteContent = {
       category: "Finance",
       href: "https://stocks.dckoster.com",
       actionLabel: "Coming Soon",
+      section: "underwater",
     },
   ],
   personal: {

@@ -17,7 +17,7 @@
   --font-heading: var(--font-sora);
 }
 
-/* Dark tokens are prepared for a future toggle but not activated in UI yet. */
+/* Dark tokens prepared for a future toggle but not activated yet. */
 :root[data-theme="dark"] {
   --background: #0b1220;
   --foreground: #e2e8f0;
@@ -27,24 +27,24 @@
   box-sizing: border-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-manrope), sans-serif;
-  min-height: 100vh;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-sora), sans-serif;
-}
-
 @layer base {
   a {
     color: inherit;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-manrope), sans-serif;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sora), sans-serif;
   }
 }
 
@@ -129,5 +129,321 @@ h4 {
   .aurora-layer,
   .scroll-dot::after {
     animation: none;
+  }
+}
+
+
+/* ─────────────────────────────────────────────
+   PIXEL BUTTON
+───────────────────────────────────────────── */
+.pixel-btn {
+  display: inline-block;
+  font-family: var(--pixel-font);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.05s;
+  background: #2d6a4f;
+  color: #c8f0d8;
+  border-top: 4px solid #52b788;
+  border-left: 4px solid #52b788;
+  border-bottom: 4px solid #1b3d2a;
+  border-right: 4px solid #1b3d2a;
+}
+
+.pixel-btn:hover {
+  background: #3a8060;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  border-top: 4px solid #1b3d2a;
+  border-left: 4px solid #1b3d2a;
+  border-bottom: 4px solid #52b788;
+  border-right: 4px solid #52b788;
+}
+
+.pixel-btn--disabled {
+  background: #5c4a2a;
+  color: #9a8870;
+  border-top: 4px solid #8a7050;
+  border-left: 4px solid #8a7050;
+  border-bottom: 4px solid #2a2010;
+  border-right: 4px solid #2a2010;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────
+   STATUS INDICATOR
+───────────────────────────────────────────── */
+.pixel-status {
+  font-family: var(--pixel-font);
+  font-size: 7px;
+  padding: 3px 8px;
+  border: 2px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+}
+
+.pixel-status--live {
+  color: #52b788;
+  background: #051e10;
+}
+
+.pixel-status--beta {
+  color: #ffd60a;
+  background: #1e1400;
+}
+
+.pixel-status--coming-soon {
+  color: #ff6b6b;
+  background: #1e0808;
+}
+
+/* ─────────────────────────────────────────────
+   ENVIRONMENT BACKGROUNDS
+───────────────────────────────────────────── */
+.env-mountain {
+  background: linear-gradient(
+    to bottom,
+    #5a9fc8 0%,
+    #87ceeb 28%,
+    #c8e8f5 48%,
+    #b89050 50%,
+    #8b6520 75%,
+    #6a4818 100%
+  );
+}
+
+.env-music {
+  background: linear-gradient(
+    to bottom,
+    #150320 0%,
+    #2a0850 35%,
+    #1a0438 70%,
+    #0a0220 100%
+  );
+}
+
+.env-jungle {
+  background: linear-gradient(
+    to bottom,
+    #0d3820 0%,
+    #1b5a38 20%,
+    #2d6a4f 45%,
+    #3a5020 65%,
+    #4a3010 100%
+  );
+}
+
+.env-coastal {
+  background: linear-gradient(
+    to bottom,
+    #87ceeb 0%,
+    #c8e8f5 18%,
+    #e8d8a8 40%,
+    #c8a840 50%,
+    #29b8f8 60%,
+    #0288d8 80%,
+    #0166b0 100%
+  );
+}
+
+.env-underwater {
+  background: linear-gradient(
+    to bottom,
+    #0288d1 0%,
+    #0166b0 25%,
+    #014490 55%,
+    #012d6e 80%,
+    #011850 100%
+  );
+}
+
+.env-ocean-floor {
+  background: linear-gradient(
+    to bottom,
+    #012d6e 0%,
+    #010f3a 35%,
+    #01061f 70%,
+    #000510 100%
+  );
+}
+
+/* ─────────────────────────────────────────────
+   DECORATIVE HELPERS
+───────────────────────────────────────────── */
+.campfire-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 140, 0, 0.45) 0%,
+    transparent 70%
+  );
+  animation: glow-pulse 0.8s ease-in-out infinite alternate;
+}
+
+.music-note {
+  position: absolute;
+  font-family: var(--retro-font);
+  font-size: 32px;
+  pointer-events: none;
+  animation: float-note 3s ease-in-out infinite;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(160, 210, 255, 0.55);
+  background: rgba(160, 210, 255, 0.12);
+  animation: bubble-rise linear infinite;
+  pointer-events: none;
+}
+
+.seaweed {
+  transform-origin: bottom center;
+  animation: sway 2.5s ease-in-out infinite;
+}
+
+.bio-glow {
+  animation: glow-pulse 2s ease-in-out infinite alternate;
+  filter: blur(3px);
+}
+
+/* ─────────────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────────────── */
+@keyframes float-note {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(24px, -90px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-60px) translateX(6px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-130px) translateX(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+  }
+  25% {
+    opacity: 0.78;
+    transform: scaleY(0.88) scaleX(1.06);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.1) scaleX(0.94);
+  }
+  75% {
+    opacity: 0.88;
+    transform: scaleY(0.94) scaleX(1.03);
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+@keyframes swim-right {
+  0% {
+    transform: translateX(-100px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px));
+  }
+}
+
+@keyframes swim-left {
+  0% {
+    transform: translateX(calc(100vw + 100px)) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-100px) scaleX(-1);
+  }
+}
+
+/* Ocean floor link card */
+.pixel-link-card {
+  display: block;
+  background: #010f3a;
+  border-top: 4px solid #2a4a8a;
+  border-left: 4px solid #2a4a8a;
+  border-bottom: 4px solid #00050f;
+  border-right: 4px solid #00050f;
+  padding: 18px 20px;
+  text-align: left;
+  transition: transform 0.05s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pixel-link-card:hover {
+  transform: translate(2px, 2px);
+  border-top-color: #00050f;
+  border-left-color: #00050f;
+  border-bottom-color: #2a4a8a;
+  border-right-color: #2a4a8a;
+}
+
+@keyframes ray-flicker {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
