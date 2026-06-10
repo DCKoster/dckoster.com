@@ -58,7 +58,7 @@ export const siteContent: SiteContent = {
   ],
   personal: {
     title: "About",
-    bio: "I am driven by curiosity and a love for building useful things. Most of my projects start as a practical need and grow into crafted digital tools shaped by interests like music, games, hiking trails, and ocean adventures.",
+    bio: "I am Daniël",
   },
   links: [
     {
