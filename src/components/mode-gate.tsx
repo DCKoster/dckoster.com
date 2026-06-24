@@ -31,6 +31,7 @@ export function ModeGate() {
       {isRetro ? <RetroHomePage /> : <HomePage />}
 
       {/* Floating mode toggle — styled to match the active mode */}
+      {/*
       <button
         onClick={toggle}
         aria-label={isRetro ? "Switch to standard mode" : "Switch to retro mode"}
@@ -76,6 +77,7 @@ export function ModeGate() {
       >
         {isRetro ? "← Normal" : "🕹 Retro"}
       </button>
+      */}
     </>
   );
 }
