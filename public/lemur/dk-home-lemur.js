@@ -136,11 +136,16 @@ const STYLE = `
 :host{position:fixed;z-index:var(--dk-lemur-z,40);right:calc(var(--dk-lemur-offset,16px) + env(safe-area-inset-right,0px));bottom:calc(var(--dk-lemur-offset,16px) + env(safe-area-inset-bottom,0px));width:var(--dk-lemur-size,96px);height:var(--dk-lemur-size,96px);display:block;pointer-events:none;contain:layout style}
 :host([placement=inline]){position:relative;right:auto;bottom:auto;display:inline-block}
 :host([hidden]){display:none}
-a{position:absolute;inset:0;display:block;border-radius:50%;pointer-events:auto;-webkit-tap-highlight-color:transparent;outline:none;touch-action:manipulation;transform-origin:85% 90%;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.w{position:absolute;inset:0;transform-origin:85% 90%;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+/* asleep: only the visible curled-up lemur is clickable, so it never blocks nearby page links */
+a{position:absolute;inset:29% 24% 14% 26%;display:block;border-radius:45%;pointer-events:auto;-webkit-tap-highlight-color:transparent;outline:none;touch-action:manipulation}
+/* awake: the whole box, so the pointer stays 'on' it while it climbs around the sign */
+:host([data-active]) a{inset:0;border-radius:50%}
 a:focus-visible{box-shadow:0 0 0 3px var(--dk-lemur-focus-ring,#a06d3d)}
-:host([data-active]) a{transform:scale(var(--dk-lemur-active-scale,1.22))}
+:host([data-active]) .w{transform:scale(var(--dk-lemur-active-scale,1.22))}
 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
-@media (prefers-reduced-motion:reduce){a{transition:none}}
+@media (prefers-reduced-motion:reduce){.w{transition:none}}
+@media print{:host{display:none!important}}
 `;
 
 class DkHomeLemur extends HTMLElement {
@@ -189,7 +194,7 @@ class DkHomeLemur extends HTMLElement {
 
   build() {
     const root = this.attachShadow({ mode: 'open' });
-    root.innerHTML = `<style>${STYLE}</style><a part="link">${DATA.svg}</a>`;
+    root.innerHTML = `<style>${STYLE}</style><div class="w" part="icon">${DATA.svg}<a part="link"></a></div>`;
     this.link = root.querySelector('a');
     this.attributeChangedCallback();
     const svg = root.querySelector('svg');
