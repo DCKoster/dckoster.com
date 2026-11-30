@@ -10,13 +10,9 @@ type LinksSectionProps = {
 export function LinksSection({ links }: LinksSectionProps) {
   return (
     <SectionShell id="links" className="pb-16">
-      <SectionHeading
-        eyebrow="Links"
-        title="Elsewhere on the web"
-        subtitle="Social and external resources are separated from projects so the project grid remains the main focus."
-      />
+      <SectionHeading title="Elsewhere on the web" />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="link-grid">
         {links.map((link) => (
           <ExternalLinkCard key={link.href} link={link} />
         ))}

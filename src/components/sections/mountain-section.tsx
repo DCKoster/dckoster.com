@@ -1,42 +1,15 @@
 import type { HeroContent, Project } from "@/types/site-content";
 import { PixelProjectCard } from "@/components/ui/pixel-project-card";
+import { Sprite } from "@/components/retro/Sprite";
+import { MOUNTAIN_SPRITES, SHEETS } from "@/components/retro/sprite-maps";
 
 type MountainSectionProps = {
   hero: HeroContent;
   projects: Project[];
 };
 
-// Deterministic tree positions — avoids hydration mismatch from Math.random()
-const TREES = Array.from({ length: 24 }, (_, i) => ({
-  x: (i / 24) * 1160 + 20 + ((i * 37) % 22) - 11,
-  h: 58 + ((i * 17) % 34),
-  dark: i % 3 !== 1,
-}));
-
-function TreeLine() {
-  return (
-    <svg
-      viewBox="0 0 1200 140"
-      preserveAspectRatio="xMidYMax meet"
-      className="absolute w-full pointer-events-none"
-      style={{ bottom: "32%", height: "15%" }}
-      aria-hidden
-    >
-      {TREES.map(({ x, h, dark }, i) => {
-        const c1 = dark ? "#1a4a1a" : "#2d5a27";
-        const c2 = dark ? "#2d5a27" : "#3d7a30";
-        return (
-          <g key={i}>
-            <polygon fill={c1} points={`${x},0 ${x + 13},${h * 0.36} ${x - 13},${h * 0.36}`} />
-            <polygon fill={c1} points={`${x},${h * 0.22} ${x + 16},${h * 0.60} ${x - 16},${h * 0.60}`} />
-            <polygon fill={c2} points={`${x},${h * 0.46} ${x + 19},${h} ${x - 19},${h}`} />
-            <rect fill="#5c3318" x={x - 3} y={h} width={6} height={20} />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
+const S = SHEETS.mountain;
+const M = MOUNTAIN_SPRITES;
 
 const LABEL_STYLE: React.CSSProperties = {
   fontFamily: "var(--pixel-font)",
@@ -48,182 +21,109 @@ const LABEL_STYLE: React.CSSProperties = {
 export function MountainSection({ hero, projects }: MountainSectionProps) {
   return (
     <section className="env-mountain relative overflow-hidden" style={{ minHeight: "120vh" }}>
-      {/* ── Mountain range ───────────────────────── */}
+
+      {/* ─────────────────────────────────────────────────────────
+          BACKGROUND LAYER — Mountains (centred, pinned to top)
+      ───────────────────────────────────────────────────────── */}
       <div
         className="absolute inset-x-0 top-0 pointer-events-none"
-        style={{ height: "66%" }}
+        style={{ height: "60%", display: "flex", alignItems: "flex-end", justifyContent: "center" }}
         aria-hidden
       >
-        {/* Far mountains — atmospheric grayish-blue */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "#8facbf",
-            clipPath:
-              "polygon(0% 100%, 4% 52%, 9% 72%, 15% 30%, 23% 62%, 31% 16%, 41% 55%, 49% 10%, 58% 48%, 67% 24%, 74% 52%, 82% 8%, 91% 42%, 97% 26%, 100% 42%, 100% 100%)",
-          }}
-        />
-        {/* Snow caps */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "#ddeef8",
-            clipPath:
-              "polygon(30% 16%, 33% 25%, 27% 25%, 30% 16%, 48% 10%, 51% 20%, 45% 20%, 48% 10%, 81% 8%, 84% 18%, 78% 18%, 81% 8%)",
-            opacity: 0.9,
-          }}
-        />
-        {/* Mid mountains — forest green */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "#4d7a50",
-            clipPath:
-              "polygon(0% 100%, 5% 62%, 15% 74%, 26% 38%, 40% 68%, 52% 24%, 64% 60%, 76% 20%, 88% 56%, 96% 36%, 100% 52%, 100% 100%)",
-          }}
-        />
-        {/* Near hills — dark forest */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "#2d5a34",
-            clipPath:
-              "polygon(0% 100%, 8% 70%, 20% 80%, 34% 56%, 50% 74%, 64% 44%, 80% 68%, 92% 50%, 100% 62%, 100% 100%)",
-          }}
-        />
+        {/* Large mountain mass — anchored to bottom of this zone */}
+        <Sprite src={S} coord={M.mountain_mass}
+          style={{ position: "absolute", bottom: 0, left: "calc(50% - 142px)" }} />
+        {/* Snow-capped peak — floats above it */}
+        <Sprite src={S} coord={M.mountain_snow_top}
+          style={{ position: "absolute", bottom: "55%", left: "calc(50% - 222px)" }} />
       </div>
 
-      {/* ── Tree line ────────────────────────────── */}
-      <TreeLine />
-
-      {/* ── Ground ───────────────────────────────── */}
-      <div
-        className="absolute inset-x-0 bottom-0 pointer-events-none"
-        style={{ height: "36%", background: "linear-gradient(to bottom, #8b6520 0%, #6a4818 100%)" }}
-        aria-hidden
-      />
-
-      {/* ── Dirt path ────────────────────────────── */}
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          bottom: "8%",
-          left: "40%",
-          width: "20%",
-          height: "29%",
-          background: "#c4a05a",
-          clipPath: "polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%)",
-        }}
-        aria-hidden
-      />
-
-      {/* ── Campfire ─────────────────────────────── */}
-      <div
-        className="absolute pointer-events-none"
-        style={{ bottom: "38%", right: "24%", zIndex: 4 }}
-        aria-hidden
-      >
-        <div className="campfire-glow" style={{ width: 80, height: 80, top: -28, left: -26 }} />
-        <svg width="28" height="34" viewBox="0 0 28 34">
-          <ellipse fill="#2a1a08" cx="14" cy="32" rx="10" ry="3" />
-          <polygon
-            fill="#ff4500"
-            points="14,4 22,24 26,34 2,34 6,24"
-            style={{ animation: "flicker 0.45s ease-in-out infinite" }}
-          />
-          <polygon
-            fill="#ff8c00"
-            points="14,8 20,24 23,34 5,34 8,24"
-            style={{ animation: "flicker 0.45s 0.15s ease-in-out infinite", opacity: 0.85 }}
-          />
-          <polygon
-            fill="#ffff00"
-            points="14,14 18,26 20,34 8,34 10,26"
-            style={{ animation: "flicker 0.45s 0.08s ease-in-out infinite", opacity: 0.6 }}
-          />
-        </svg>
+      {/* ─────────────────────────────────────────────────────────
+          MID LAYER — Rock faces & path (30–50% from bottom)
+      ───────────────────────────────────────────────────────── */}
+      <div className="absolute inset-x-0 pointer-events-none" style={{ bottom: "28%", height: "22%" }} aria-hidden>
+        {/* Winding rock paths spread across the width */}
+        <Sprite src={S} coord={M.rock_path_incline_sw_ne}
+          style={{ position: "absolute", left: "2%",  bottom: "50%" }} />
+        <Sprite src={S} coord={M.path_we}
+          style={{ position: "absolute", left: "14%", bottom: "40%" }} />
+        <Sprite src={S} coord={M.wooden_path_we}
+          style={{ position: "absolute", left: "30%", bottom: "55%" }} />
+        <Sprite src={S} coord={M.rock_path_decline_nw_se}
+          style={{ position: "absolute", left: "50%", bottom: "45%" }} />
+        <Sprite src={S} coord={M.path_we_2}
+          style={{ position: "absolute", left: "65%", bottom: "35%" }} />
+        <Sprite src={S} coord={M.wooden_path_wse}
+          style={{ position: "absolute", right: "3%", bottom: "50%" }} />
       </div>
 
-      {/* ── Wooden signpost ──────────────────────── */}
-      <div
-        className="absolute pointer-events-none"
-        style={{ bottom: "44%", left: "20%", zIndex: 4 }}
-        aria-hidden
-      >
-        <div
-          style={{
-            background: "#8b5e3c",
-            border: "3px solid #5c3318",
-            borderTop: "4px solid #b08050",
-            borderLeft: "4px solid #b08050",
-            padding: "5px 10px",
-            fontFamily: "var(--pixel-font)",
-            fontSize: "7px",
-            color: "#f5e6d0",
-            whiteSpace: "nowrap",
-            letterSpacing: "0.06em",
-          }}
-        >
-          ↓ Projects
-        </div>
-        <div style={{ width: 4, height: 26, background: "#6b4020", margin: "0 auto" }} />
+      {/* ─────────────────────────────────────────────────────────
+          PINE LAYER — Trees along the trail (20–32% from bottom)
+      ───────────────────────────────────────────────────────── */}
+      <div className="absolute inset-x-0 pointer-events-none" style={{ bottom: "18%", height: "20%" }} aria-hidden>
+        <Sprite src={S} coord={M.pine_big}
+          style={{ position: "absolute", left: "5%",  bottom: 0 }} />
+        <Sprite src={S} coord={M.pine_small}
+          style={{ position: "absolute", left: "12%", bottom: 0 }} />
+        <Sprite src={S} coord={M.pine_medium}
+          style={{ position: "absolute", left: "18%", bottom: 0 }} />
+        <Sprite src={S} coord={M.pine_small_2}
+          style={{ position: "absolute", left: "75%", bottom: 0 }} />
+        <Sprite src={S} coord={M.pine_big}
+          style={{ position: "absolute", right: "5%", bottom: 0 }} />
       </div>
 
-      {/* ── Stars ────────────────────────────────── */}
-      <div className="absolute pointer-events-none" style={{ top: "2%", left: 0, right: 0 }} aria-hidden>
-        {[[8, 10], [18, 4], [28, 16], [42, 7], [55, 13], [65, 3], [76, 10], [86, 6], [93, 15]].map(
-          ([x, y], i) => (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: `${x}%`,
-                top: `${y}%`,
-                width: 3,
-                height: 3,
-                background: "#fff",
-              }}
-            />
-          )
-        )}
+      {/* ─────────────────────────────────────────────────────────
+          PROP LAYER — Camp items (10–20% from bottom)
+      ───────────────────────────────────────────────────────── */}
+      <div className="absolute inset-x-0 pointer-events-none" style={{ bottom: "10%", height: "14%" }} aria-hidden>
+        {/* Left cluster */}
+        <Sprite src={S} coord={M.tent}
+          style={{ position: "absolute", left: "8%",  bottom: 0 }} />
+        <Sprite src={S} coord={M.campfire_crook_pot}
+          style={{ position: "absolute", left: "19%", bottom: 0 }} />
+        <Sprite src={S} coord={M.backpack}
+          style={{ position: "absolute", left: "27%", bottom: 0 }} />
+
+        {/* Centre markers */}
+        <Sprite src={S} coord={M.signpost_exclamation}
+          style={{ position: "absolute", left: "44%", bottom: 0 }} />
+        <Sprite src={S} coord={M.signpost_arrow_west}
+          style={{ position: "absolute", left: "50%", bottom: 0 }} />
+
+        {/* Right cluster */}
+        <Sprite src={S} coord={M.campfire}
+          style={{ position: "absolute", right: "22%", bottom: 0 }} />
+        <Sprite src={S} coord={M.bench}
+          style={{ position: "absolute", right: "13%", bottom: 0 }} />
+        <Sprite src={S} coord={M.oil_lamp}
+          style={{ position: "absolute", right: "7%",  bottom: 0 }} />
       </div>
 
-      {/* ── Content ──────────────────────────────── */}
-      {/* Spacer pushes content to the ground level */}
+      {/* ─────────────────────────────────────────────────────────
+          GROUND LAYER — Small detail props (0–10% from bottom)
+      ───────────────────────────────────────────────────────── */}
+      <div className="absolute inset-x-0 bottom-0 pointer-events-none" style={{ height: "12%" }} aria-hidden>
+        <Sprite src={S} coord={M.rock_grass_small}
+          style={{ position: "absolute", left: "3%",  bottom: 0 }} />
+        <Sprite src={S} coord={M.log_small}
+          style={{ position: "absolute", left: "35%", bottom: 0 }} />
+        <Sprite src={S} coord={M.rocks_small}
+          style={{ position: "absolute", left: "58%", bottom: 0 }} />
+        <Sprite src={S} coord={M.map_card}
+          style={{ position: "absolute", right: "18%", bottom: 0 }} />
+        <Sprite src={S} coord={M.chest}
+          style={{ position: "absolute", right: "5%",  bottom: 0 }} />
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────
+          CONTENT — Interests + projects
+      ───────────────────────────────────────────────────────── */}
       <div style={{ height: "68vh" }} aria-hidden />
 
-      <div
-        className="relative"
-        style={{ zIndex: 10, padding: "0 clamp(16px, 5vw, 80px) 60px" }}
-      >
-        <p style={{ ...LABEL_STYLE, color: "#c4a05a", marginBottom: 16 }}>
+      <div className="relative" style={{ zIndex: 10, padding: "0 clamp(16px, 5vw, 80px) 60px" }}>
+        <p className="mountain-label" style={{ ...LABEL_STYLE, marginBottom: 16 }}>
           ⛰ Mountain Summit — Start of the journey
-        </p>
-
-        <h1
-          style={{
-            fontFamily: "var(--pixel-font)",
-            fontSize: "clamp(18px, 2.2vw, 30px)",
-            color: "#f5e6d0",
-            lineHeight: 1.8,
-            marginBottom: 16,
-            textShadow: "3px 3px 0 #3a2810",
-          }}
-        >
-          {hero.name}
-        </h1>
-
-        <p
-          style={{
-            fontFamily: "var(--retro-font)",
-            fontSize: "clamp(18px, 1.6vw, 22px)",
-            color: "#d4c0a0",
-            lineHeight: 1.7,
-            maxWidth: 560,
-            marginBottom: 28,
-          }}
-        >
-          {hero.intro}
         </p>
 
         {/* Interest badges */}
@@ -249,13 +149,13 @@ export function MountainSection({ hero, projects }: MountainSectionProps) {
         {/* Project discoveries */}
         {projects.length > 0 && (
           <>
-            <p style={{ ...LABEL_STYLE, color: "#52b788", marginBottom: 20 }}>
-              ▸ Discoveries on the trail
-            </p>
+            <h2 className="mountain-label" id="projects" tabIndex={-1} style={{ ...LABEL_STYLE, marginBottom: 20 }}>
+              Projects on the trail
+            </h2>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 380px))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 380px))",
                 gap: 24,
                 maxWidth: 820,
               }}

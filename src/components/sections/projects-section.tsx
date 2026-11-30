@@ -10,13 +10,9 @@ type ProjectsSectionProps = {
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <SectionShell id="projects" className="scroll-mt-20">
-      <SectionHeading
-        eyebrow="Projects"
-        title="Launch what I am building"
-        subtitle="Each card is generated from configuration data so projects can be added, removed, or reordered with minimal code changes."
-      />
+      <SectionHeading title="Projects" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="project-grid">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

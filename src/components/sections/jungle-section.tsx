@@ -181,6 +181,7 @@ export function JungleSection({ projects, personal }: JungleSectionProps) {
         </p>
 
         <h2
+          id="about"
           style={{
             fontFamily: "var(--pixel-font)",
             fontSize: "clamp(14px, 1.6vw, 22px)",

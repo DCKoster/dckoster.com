@@ -172,6 +172,7 @@ export function OceanFloorSection({ links }: OceanFloorSectionProps) {
         </p>
 
         <h2
+          id="links"
           style={{
             fontFamily: "var(--pixel-font)",
             fontSize: "clamp(14px, 1.6vw, 22px)",
